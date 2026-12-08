@@ -1,0 +1,21 @@
+{
+  "name": "hydrosense-server",
+  "version": "1.0.0",
+  "description": "HydroSense Lab backend API, WebSocket telemetry broker, and static frontend server",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed": "node src/db/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
+    "ws": "^8.18.0",
+    "zod": "^3.24.2"
+  }
+}
