@@ -1,0 +1,388 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alerts &amp; Events — Wireless Drinking Water Quality Monitoring System</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#2C323B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#434B56',
+        'light-on-primary-container': '#F2F4F7',
+        'light-secondary': '#5A626D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E8EBF0',
+        'light-on-secondary-container': '#374151',
+        'light-tertiary': '#434B56',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5A6370',
+        'light-on-tertiary-container': '#F2F4F7',
+        'light-success': '#274E3D',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#DFF3E8',
+        'light-on-success-container': '#163327',
+        'light-warning': '#8A5100',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDCBD',
+        'light-on-warning-container': '#2C1600',
+        'light-error': '#B02D2C',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#8E1217',
+        'light-background': '#F7F8FA',
+        'light-on-background': '#2C323B',
+        'light-surface': '#F7F8FA',
+        'light-surface-dim': '#E9ECF0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F7',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E3E6EC',
+        'light-surface-container-highest': '#DCE0E7',
+        'light-on-surface': '#2C323B',
+        'light-surface-variant': '#E6E9EF',
+        'light-on-surface-variant': '#525862',
+        'light-outline': '#7A808A',
+        'light-outline-variant': '#D0D5DD',
+        'light-inverse-surface': '#3B424C',
+        'light-inverse-on-surface': '#F7F8FA',
+        'light-inverse-primary': '#C8CDD4',
+        'light-shadow': '#2C323B',
+        'light-scrim': '#2C323B',
+        'dark-primary': '#2C323B',
+        'dark-on-primary': '#FFFFFF',
+        'dark-primary-container': '#434B56',
+        'dark-on-primary-container': '#F2F4F7',
+        'dark-secondary': '#525A65',
+        'dark-on-secondary': '#FFFFFF',
+        'dark-secondary-container': '#DCE0E7',
+        'dark-on-secondary-container': '#2C323B',
+        'dark-tertiary': '#3E4652',
+        'dark-on-tertiary': '#FFFFFF',
+        'dark-tertiary-container': '#525B68',
+        'dark-on-tertiary-container': '#F2F4F7',
+        'dark-success': '#274E3D',
+        'dark-on-success': '#FFFFFF',
+        'dark-success-container': '#D8EDE2',
+        'dark-on-success-container': '#163327',
+        'dark-warning': '#8A5100',
+        'dark-on-warning': '#FFFFFF',
+        'dark-warning-container': '#FDE3C8',
+        'dark-on-warning-container': '#2C1600',
+        'dark-error': '#B02D2C',
+        'dark-on-error': '#FFFFFF',
+        'dark-error-container': '#FADBD8',
+        'dark-on-error-container': '#7E1518',
+        'dark-background': '#E4E7EC',
+        'dark-on-background': '#252A32',
+        'dark-surface': '#E4E7EC',
+        'dark-surface-dim': '#D3D8E0',
+        'dark-surface-bright': '#F2F4F7',
+        'dark-surface-container-lowest': '#F7F8FA',
+        'dark-surface-container-low': '#EDF0F4',
+        'dark-surface-container': '#E3E6EC',
+        'dark-surface-container-high': '#DCE0E7',
+        'dark-surface-container-highest': '#D2D7DF',
+        'dark-on-surface': '#252A32',
+        'dark-surface-variant': '#DCE0E7',
+        'dark-on-surface-variant': '#464C56',
+        'dark-outline': '#6E7580',
+        'dark-outline-variant': '#BFC6D0',
+        'dark-inverse-surface': '#3B424C',
+        'dark-inverse-on-surface': '#F7F8FA',
+        'dark-inverse-primary': '#C8CDD4',
+        'dark-shadow': '#252A32',
+        'dark-scrim': '#252A32',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Mona Sans"', 'sans-serif'],
+        'headline': ['"Mona Sans"', 'sans-serif'],
+        'title': ['"Commissioner"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'mono-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Mona+Sans:wght@500;600;700&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/css/overrides.css">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-gradient-to-b from-light-surface-bright via-light-surface to-light-surface-dim dark:from-dark-surface-bright dark:via-dark-surface dark:to-dark-surface-dim text-light-on-surface dark:text-dark-on-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Instrument Bar (Identical Shell) -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg h-14 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">water_drop</span>
+          <div class="flex items-baseline gap-gutter-sm min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Wireless Drinking Water Quality Monitoring</span>
+            <span class="hidden xl:inline font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">ESP32-RX</span>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center h-full gap-gutter-md lg:gap-gutter-lg">
+          <a href="/" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Overview</a>
+          <a href="/nodes.html" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Monitoring Nodes</a>
+          <a href="/analytics.html" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">Analytics</a>
+          <a href="/alerts.html" aria-current="page" class="h-full inline-flex items-center border-b-2 border-light-primary dark:border-dark-primary font-label text-label-lg text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-lg">Alerts &amp; Events</a>
+          <a href="/architecture.html" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">System Architecture</a>
+          <a href="/about.html" class="h-full inline-flex items-center border-b-2 border-transparent font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change whitespace-nowrap" data-design-text-token="label-lg">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="font-mono text-mono-sm uppercase tabular-nums" data-design-text-token="mono-sm">Sample Preview</span>
+          </span>
+
+          <button id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to soft grey theme" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-highest transition-colors duration-state-change">
+            <span id="theme-toggle-icon" class="material-symbols-outlined text-[15px]" aria-hidden="true">contrast</span>
+            <span id="theme-toggle-label" class="font-mono text-mono-sm uppercase" data-design-text-token="mono-sm">Grey</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Mobile navigation" class="md:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low px-gutter-lg h-10 flex items-center gap-gutter-md overflow-x-auto">
+        <a href="/" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Overview</a>
+        <a href="/nodes.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Nodes</a>
+        <a href="/analytics.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Analytics</a>
+        <a href="/alerts.html" aria-current="page" class="font-label text-label-sm text-light-primary dark:text-dark-primary whitespace-nowrap" data-design-text-token="label-sm">Alerts</a>
+        <a href="/architecture.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Architecture</a>
+        <a href="/about.html" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">About</a>
+      </nav>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + View State Toggle -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-md">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">Alerts &amp; Events</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+            Chronological log of parameter threshold checks, node communication events, and routine system status entries recorded by the central ESP32 receiver.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <select id="filter-severity" aria-label="Filter by severity" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <option value="">All Severities</option>
+            <option value="CRITICAL">Critical</option>
+            <option value="WARNING">Warning</option>
+          </select>
+
+          <select id="filter-node" aria-label="Filter by node" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <option value="">All Nodes</option>
+            <option value="NODE_1">NODE_1</option>
+            <option value="NODE_2">NODE_2</option>
+          </select>
+
+          <select id="filter-ack" aria-label="Filter by acknowledgement status" class="px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+            <option value="">All Status</option>
+            <option value="false">Unacknowledged</option>
+            <option value="true">Acknowledged</option>
+          </select>
+
+          <button id="ack-all-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded border border-light-primary dark:border-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Acknowledge All</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Compact Alert Summary Bar -->
+      <section aria-label="Alert summary">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Recorded Alerts</span>
+            <div class="flex items-baseline justify-between gap-gutter-sm">
+              <span id="summary-count" class="font-mono text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="headline-md">0 Alerts</span>
+              <span id="summary-breakdown" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0 Critical · 0 Warning</span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Current Alert Status</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="summary-status-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container border border-light-outline-variant dark:border-dark-outline-variant">
+                <span id="summary-status-dot" class="w-1.5 h-1.5 rounded-full bg-light-success dark:bg-dark-success" aria-hidden="true"></span>
+                <span id="summary-status-text" class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Normal · No Active Alerts</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-gutter-md flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm uppercase text-light-secondary dark:text-dark-secondary" data-design-text-token="label-sm">Severity Legend</span>
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-error dark:text-dark-error" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-light-error dark:bg-dark-error" aria-hidden="true"></span>Critical
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-warning dark:text-dark-warning" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning" aria-hidden="true"></span>Warning
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-success dark:text-dark-success" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-light-success dark:bg-dark-success" aria-hidden="true"></span>Normal
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Engineering Alert & Event Table -->
+      <section aria-label="Alert and event table">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Event &amp; Threshold Log</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Entries are representative sample events for interface preview</p>
+            </div>
+
+            <div class="flex items-center gap-gutter-sm">
+              <button id="alerts-export-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface rounded border border-light-outline dark:border-dark-outline hover:bg-light-surface-container dark:hover:bg-dark-surface-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-secondary dark:focus-visible:outline-dark-secondary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Export log</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: table-standard -->
+          <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Timestamp</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Monitoring Node</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Parameter</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Measured Value</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Configured Threshold</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-sm">Alert Reason</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Severity</span>
+                  </th>
+                  <th scope="col" class="px-gutter-md py-gutter-sm text-right">
+                    <span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Action</span>
+                  </th>
+                </tr>
+              </thead>
+
+              <tbody id="log-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+
+          <div id="log-empty-state" class="px-gutter-lg py-section flex flex-col items-center justify-center text-center gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">No alerts recorded</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-md" data-design-text-token="body-md">
+              All monitored parameters across NODE_1 and NODE_2 are within configured thresholds.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Threshold configuration">
+        <div class="bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant rounded overflow-hidden">
+          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Threshold Configuration</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Configure drinking-water operating bounds (min_normal &lt; max_normal &lt; max_warning)</p>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <span id="threshold-save-status" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm"></span>
+              <button id="save-thresholds-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary rounded border border-light-primary dark:border-dark-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">save</span>
+                <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Save Thresholds</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="w-full overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm"><span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Parameter</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm"><span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Unit</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm"><span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Min Normal</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm"><span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Normal</span></th>
+                  <th scope="col" class="px-gutter-lg py-gutter-sm"><span class="font-label text-label-sm uppercase text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Warning (Critical Above)</span></th>
+                </tr>
+              </thead>
+              <tbody id="thresholds-tbody" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module" src="/js/pages/alerts.js"></script>
+</body></html>
