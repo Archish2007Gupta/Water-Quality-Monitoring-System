@@ -25,8 +25,9 @@ export class RealtimeClient {
     this.shouldReconnect = false;
     this.setState('polling');
     this.fallbackTimer = window.setInterval(() => {
+      if (document.hidden) return;
       window.dispatchEvent(new CustomEvent(WS_EVENTS.TELEMETRY_UPDATE, { detail: { fallback: true } }));
-    }, 5000);
+    }, 8000);
   }
 
   setState(nextState) {
@@ -242,19 +243,25 @@ export function bindPollerHeaderIndicators(fetchStatusFn) {
     badge.parentElement.insertBefore(container, badge);
   }
 
-  function renderPill(prefix, shortName, ep, fallbackHost) {
+  function renderPill(prefix, shortName, ep, fallbackHost, cloudDisabled = false) {
     const pill = document.getElementById(`header-${prefix}-pill`);
     const dot = document.getElementById(`header-${prefix}-dot`);
     const label = document.getElementById(`header-${prefix}-label`);
     if (!pill || !dot || !label || !ep) return;
 
     const host = extractHostLabel(ep.targetUrl, fallbackHost);
-    label.textContent = `${shortName} ${host}`;
-    pill.title = ep.isReachable
-      ? `${ep.nodeId} (${ep.targetUrl}) reachable · ${ep.totalPollsSucceeded} polls`
-      : `${ep.nodeId} (${ep.targetUrl}) unreachable${ep.lastError ? `: ${ep.lastError}` : ''}`;
+    label.textContent = cloudDisabled ? `${shortName} LAN Only` : `${shortName} ${host}`;
+    pill.title = cloudDisabled
+      ? `${ep.nodeId} (${ep.targetUrl}) local LAN polling is disabled in cloud serverless mode`
+      : ep.isReachable
+        ? `${ep.nodeId} (${ep.targetUrl}) reachable · ${ep.totalPollsSucceeded} polls`
+        : `${ep.nodeId} (${ep.targetUrl}) unreachable${ep.lastError ? `: ${ep.lastError}` : ''}`;
 
-    if (ep.isReachable) {
+    if (cloudDisabled) {
+      pill.className =
+        'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant';
+      dot.className = 'w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary';
+    } else if (ep.isReachable) {
       pill.className =
         'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container border border-light-outline-variant dark:border-dark-outline-variant';
       dot.className = 'w-1.5 h-1.5 rounded-full bg-light-success dark:bg-dark-success';
@@ -269,18 +276,27 @@ export function bindPollerHeaderIndicators(fetchStatusFn) {
     }
   }
 
+  let pollIntervalId = null;
+
   async function refresh() {
+    if (document.hidden) return;
     try {
       const status = await fetchStatusFn();
       if (status && status.endpoints) {
-        renderPill('n1', 'N1', status.endpoints.NODE_1, '10.99.13.132');
-        renderPill('n2', 'N2', status.endpoints.NODE_2, '10.99.13.12');
+        const cloudDisabled = Boolean(status.cloudDisabled);
+        renderPill('n1', 'N1', status.endpoints.NODE_1, '10.99.13.132', cloudDisabled);
+        renderPill('n2', 'N2', status.endpoints.NODE_2, '10.99.13.12', cloudDisabled);
+        if (cloudDisabled && pollIntervalId) {
+          window.clearInterval(pollIntervalId);
+          pollIntervalId = null;
+        }
       }
     } catch (_err) {}
   }
 
   let timer = null;
-  function schedule() {
+  function schedule(event) {
+    if (event && event.detail && event.detail.fallback) return;
     if (timer) return;
     timer = window.setTimeout(() => {
       timer = null;
@@ -290,7 +306,7 @@ export function bindPollerHeaderIndicators(fetchStatusFn) {
 
   window.addEventListener(WS_EVENTS.TELEMETRY_UPDATE, schedule);
   window.addEventListener(WS_EVENTS.NODE_STATUS_CHANGE, schedule);
-  window.setInterval(refresh, 5000);
+  pollIntervalId = window.setInterval(refresh, 5000);
   refresh();
 }
 

@@ -1,9 +1,11 @@
+import { env } from '../config/env.js';
 import { getDb } from '../db/connection.js';
 import { ingestPacket } from './telemetryService.js';
 
 const SIMULATOR_INTERVAL_MS = 3000;
 
 let simulatorInterval = null;
+let serverlessActive = false;
 let sequencesInitialized = false;
 const sequenceCounters = {
   NODE_1: 0,
@@ -93,7 +95,7 @@ async function emitSimulatedTick() {
 
 export function getSimulatorStatus() {
   return {
-    running: Boolean(simulatorInterval),
+    running: Boolean(simulatorInterval) || serverlessActive,
     interval_ms: SIMULATOR_INTERVAL_MS,
     sequences: { ...sequenceCounters },
     active_spikes: {
@@ -104,6 +106,12 @@ export function getSimulatorStatus() {
 }
 
 export async function startSimulator(intervalMs = SIMULATOR_INTERVAL_MS) {
+  if (env.isVercel) {
+    serverlessActive = true;
+    await ensureSequencesInitialized();
+    await emitSimulatedTick();
+    return getSimulatorStatus();
+  }
   if (simulatorInterval) return getSimulatorStatus();
   await ensureSequencesInitialized();
   await emitSimulatedTick();
@@ -117,6 +125,7 @@ export async function startSimulator(intervalMs = SIMULATOR_INTERVAL_MS) {
 }
 
 export function stopSimulator() {
+  serverlessActive = false;
   if (simulatorInterval) {
     clearInterval(simulatorInterval);
     simulatorInterval = null;

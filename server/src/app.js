@@ -1,7 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import { env } from './config/env.js';
-import { getDb } from './db/connection.js';
+import { getDb, getDatabaseEngine } from './db/connection.js';
 import { getConnectedClientCount } from './ws/socketServer.js';
 import { getSimulatorStatus } from './services/simulatorService.js';
 import { getPollerStatus } from './services/hardwarePollerService.js';
@@ -37,6 +37,8 @@ export function createApp() {
       uptime_sec: Number(process.uptime().toFixed(2)),
       database: {
         connected: dbConnected,
+        engine: getDatabaseEngine(),
+        ephemeral: env.isVercel,
       },
       websocket_clients: getConnectedClientCount(),
       simulator: getSimulatorStatus(),

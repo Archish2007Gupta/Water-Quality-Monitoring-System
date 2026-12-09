@@ -4,6 +4,7 @@
   "description": "HydroSense Wireless Drinking Water Quality Monitoring System",
   "type": "module",
   "scripts": {
+    "build": "node --check api/index.js && node --check server/src/index.js",
     "start": "node server/src/index.js",
     "dev": "node --watch server/src/index.js",
     "seed": "node server/src/db/seed.js"

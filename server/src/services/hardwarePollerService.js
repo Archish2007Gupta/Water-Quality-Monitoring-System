@@ -179,6 +179,7 @@ async function runPollCycle(activeToken) {
 export function getPollerStatus() {
   return {
     running,
+    cloudDisabled: env.isVercel && !env.enableHardwarePoller,
     intervalMs,
     timeoutMs: REQUEST_TIMEOUT_MS,
     endpoints: {
@@ -189,6 +190,9 @@ export function getPollerStatus() {
 }
 
 export async function startPoller() {
+  if (env.isVercel && !env.enableHardwarePoller) {
+    return getPollerStatus();
+  }
   if (running) return getPollerStatus();
   running = true;
   cycleToken += 1;

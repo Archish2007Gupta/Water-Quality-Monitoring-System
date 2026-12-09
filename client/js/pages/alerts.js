@@ -309,8 +309,22 @@ function initAlertsPage() {
     exportBtn.addEventListener('click', () => exportAlertsCsv());
   }
 
-  window.addEventListener(WS_EVENTS.ALERT_CREATED, () => fetchAlerts());
-  window.addEventListener(WS_EVENTS.ALERT_ACKNOWLEDGED, () => fetchAlerts());
+  let pendingAlerts = null;
+  function scheduleAlertsFetch() {
+    if (pendingAlerts) return;
+    pendingAlerts = window.setTimeout(() => {
+      pendingAlerts = null;
+      fetchAlerts();
+    }, 250);
+  }
+
+  window.addEventListener(WS_EVENTS.ALERT_CREATED, scheduleAlertsFetch);
+  window.addEventListener(WS_EVENTS.ALERT_ACKNOWLEDGED, scheduleAlertsFetch);
+  window.addEventListener(WS_EVENTS.TELEMETRY_UPDATE, (event) => {
+    if (event.detail && event.detail.fallback) {
+      scheduleAlertsFetch();
+    }
+  });
   window.addEventListener(WS_EVENTS.THRESHOLDS_UPDATED, () => fetchThresholds());
 
   realtime.connect();

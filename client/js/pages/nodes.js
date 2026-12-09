@@ -133,11 +133,14 @@ function renderSensorColumn(prefix, node) {
   }
 }
 
-function renderPollerRow(prefix, ep) {
+function renderPollerRow(prefix, ep, cloudDisabled = false) {
   const el = document.getElementById(`${prefix}-poll-endpoint`);
   if (!el || !ep) return;
   const hostPath = ep.targetUrl.replace(/^https?:\/\//, '');
-  if (ep.isReachable) {
+  if (cloudDisabled) {
+    el.textContent = `${hostPath} · Local LAN only (disabled on cloud)`;
+    el.className = 'font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums';
+  } else if (ep.isReachable) {
     el.textContent = `${hostPath} · Reachable (${ep.totalPollsSucceeded} polls)`;
     el.className = 'font-mono text-mono-sm text-light-success dark:text-dark-success tabular-nums';
   } else if (ep.lastFetchAt) {
@@ -215,8 +218,9 @@ function renderNodes(nodes, poller = cachedPoller) {
     }
   }
 
-  renderPollerRow('n1', ep1);
-  renderPollerRow('n2', ep2);
+  const cloudDisabled = Boolean(poller && poller.cloudDisabled);
+  renderPollerRow('n1', ep1, cloudDisabled);
+  renderPollerRow('n2', ep2, cloudDisabled);
 
   const totalDrops = sensorNodes.reduce((sum, n) => sum + (n.packets_dropped || 0), 0);
   const totalDups = sensorNodes.reduce((sum, n) => sum + (n.duplicate_packets || 0), 0);
