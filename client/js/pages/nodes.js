@@ -192,7 +192,7 @@ function renderNodes(nodes, poller = cachedPoller) {
     }
     if (rxUnitName) rxUnitName.textContent = 'Direct HTTP Poller (3s)';
     if (rxUnitSub) {
-      const h1 = ep1?.targetUrl ? ep1.targetUrl.replace(/^https?:\/\//, '') : '10.99.13.132/data';
+      const h1 = ep1?.targetUrl ? ep1.targetUrl.replace(/^https?:\/\//, '') : '10.247.199.12/api/readings';
       const h2 = ep2?.targetUrl ? ep2.targetUrl.replace(/^https?:\/\//, '') : '10.247.199.132/api/readings';
       rxUnitSub.textContent = `${h1} (NODE_1) · ${h2} (NODE_2)`;
     }

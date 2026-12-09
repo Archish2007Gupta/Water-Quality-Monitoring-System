@@ -48,7 +48,7 @@ export const env = Object.freeze({
   nodeDegradedTimeoutSec: parsePositiveNumber(process.env.NODE_DEGRADED_TIMEOUT_SEC, 15),
   apiIngestKey: rawApiKey.trim(),
   enableSimulator: parseBoolean(process.env.ENABLE_SIMULATOR, false),
-  node1PollUrl: (process.env.NODE_1_POLL_URL || 'http://10.99.13.132/data').trim(),
+  node1PollUrl: (process.env.NODE_1_POLL_URL || 'http://10.247.199.12/api/readings').trim(),
   node2PollUrl: (process.env.NODE_2_POLL_URL || 'http://10.247.199.132/api/readings').trim(),
   hardwarePollIntervalMs: parsePositiveNumber(process.env.HARDWARE_POLL_INTERVAL_MS, 3000),
   enableHardwarePoller: parseBoolean(process.env.ENABLE_HARDWARE_POLLER, !isVercel),
