@@ -191,7 +191,11 @@ function renderNodes(nodes, poller = cachedPoller) {
             : 'Poller Waiting';
     }
     if (rxUnitName) rxUnitName.textContent = 'Direct HTTP Poller (3s)';
-    if (rxUnitSub) rxUnitSub.textContent = '10.99.13.132 (NODE_1) · 10.99.13.12 (NODE_2)';
+    if (rxUnitSub) {
+      const h1 = ep1?.targetUrl ? ep1.targetUrl.replace(/^https?:\/\//, '') : '10.99.13.132/data';
+      const h2 = ep2?.targetUrl ? ep2.targetUrl.replace(/^https?:\/\//, '') : '10.247.199.132/api/readings';
+      rxUnitSub.textContent = `${h1} (NODE_1) · ${h2} (NODE_2)`;
+    }
     if (rxSummary) rxSummary.textContent = `${onlineSensors} of ${sensorNodes.length} sensor nodes online`;
     const latestSuccess = [ep1?.lastSuccessAt, ep2?.lastSuccessAt].filter(Boolean).sort().pop();
     if (rxSub) {

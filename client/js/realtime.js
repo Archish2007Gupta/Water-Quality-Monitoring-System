@@ -239,7 +239,7 @@ export function bindPollerHeaderIndicators(fetchStatusFn) {
     container.className = 'hidden lg:inline-flex items-center gap-gutter-xs';
     container.innerHTML =
       '<span id="header-n1-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"><span id="header-n1-dot" class="w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary"></span><span id="header-n1-label" class="font-mono text-mono-sm tabular-nums">N1 10.99.13.132</span></span>' +
-      '<span id="header-n2-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"><span id="header-n2-dot" class="w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary"></span><span id="header-n2-label" class="font-mono text-mono-sm tabular-nums">N2 10.99.13.12</span></span>';
+      '<span id="header-n2-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant border border-light-outline-variant dark:border-dark-outline-variant"><span id="header-n2-dot" class="w-1.5 h-1.5 rounded-full bg-light-secondary dark:bg-dark-secondary"></span><span id="header-n2-label" class="font-mono text-mono-sm tabular-nums">N2 10.247.199.132</span></span>';
     badge.parentElement.insertBefore(container, badge);
   }
 
@@ -285,7 +285,7 @@ export function bindPollerHeaderIndicators(fetchStatusFn) {
       if (status && status.endpoints) {
         const cloudDisabled = Boolean(status.cloudDisabled);
         renderPill('n1', 'N1', status.endpoints.NODE_1, '10.99.13.132', cloudDisabled);
-        renderPill('n2', 'N2', status.endpoints.NODE_2, '10.99.13.12', cloudDisabled);
+        renderPill('n2', 'N2', status.endpoints.NODE_2, '10.247.199.132', cloudDisabled);
         if (cloudDisabled && pollIntervalId) {
           window.clearInterval(pollIntervalId);
           pollIntervalId = null;

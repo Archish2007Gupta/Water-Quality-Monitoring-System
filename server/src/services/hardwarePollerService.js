@@ -64,14 +64,46 @@ async function ensureSequencesInitialized() {
   sequencesInitialized = true;
 }
 
+function computeTdsFromRawAdc(rawTdsAdc, temperatureC) {
+  const clamped = Math.max(0, Math.min(1023, rawTdsAdc));
+  const voltage = (clamped / 1023) * 3.3;
+  const compensationCoeff = 1.0 + 0.02 * (temperatureC - 25.0);
+  const compensatedVoltage = voltage / compensationCoeff;
+  const tds =
+    (133.42 * compensatedVoltage ** 3 -
+      255.86 * compensatedVoltage ** 2 +
+      857.39 * compensatedVoltage) *
+    0.5;
+  return Number(Math.max(0, tds).toFixed(1));
+}
+
+function computeTurbidityFromRawAdc(rawTurbAdc) {
+  const clamped = Math.max(0, Math.min(1023, rawTurbAdc));
+  return Number((((1023 - clamped) / 1023) * 10.0).toFixed(2));
+}
+
 function normalizeHardwarePayload(nodeId, raw) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     throw new Error('Invalid JSON object payload');
   }
 
-  const tdsPpm = parseFiniteFloat(raw.tds_ppm ?? raw.tds);
-  const turbidityNtu = parseFiniteFloat(raw.turbidity_ntu ?? raw.turbidity);
   const temperatureC = parseFiniteFloat(raw.temperature_c ?? raw.temperature ?? raw.temp);
+  const rawTdsAdc = parseOptionalInt(
+    raw.raw_tds_adc ?? raw.raw_tds ?? raw.tds_raw ?? raw.rawTdsAdc
+  );
+  const rawTurbAdc = parseOptionalInt(
+    raw.raw_turb_adc ?? raw.raw_turb ?? raw.turbidity_raw ?? raw.rawTurbAdc
+  );
+
+  let tdsPpm = parseFiniteFloat(raw.tds_ppm ?? raw.tds);
+  let turbidityNtu = parseFiniteFloat(raw.turbidity_ntu ?? raw.turbidity);
+
+  if (tdsPpm === null && rawTdsAdc !== null && temperatureC !== null) {
+    tdsPpm = computeTdsFromRawAdc(rawTdsAdc, temperatureC);
+  }
+  if (turbidityNtu === null && rawTurbAdc !== null) {
+    turbidityNtu = computeTurbidityFromRawAdc(rawTurbAdc);
+  }
 
   if (tdsPpm === null || turbidityNtu === null || temperatureC === null) {
     throw new Error('Missing numeric tds, turbidity, or temperature field');
@@ -89,8 +121,6 @@ function normalizeHardwarePayload(nodeId, raw) {
     sequenceId = sequenceCounters[nodeId];
   }
 
-  const rawTdsAdc = parseOptionalInt(raw.raw_tds_adc ?? raw.raw_tds ?? raw.rawTdsAdc);
-  const rawTurbAdc = parseOptionalInt(raw.raw_turb_adc ?? raw.raw_turb ?? raw.rawTurbAdc);
   const rssiDbm = parseOptionalInt(raw.rssi_dbm ?? raw.rssi);
 
   return {
