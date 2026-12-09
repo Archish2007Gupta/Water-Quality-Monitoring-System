@@ -1,9 +1,12 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
+  "framework": null,
+  "buildCommand": "npm run build",
   "outputDirectory": "client",
   "functions": {
     "api/index.js": {
-      "includeFiles": "{server/src/db/schema.sql,node_modules/sql.js/dist/sql-wasm.wasm}"
+      "includeFiles": "{server/src/db/schema.sql,node_modules/sql.js/dist/sql-wasm.wasm,server/node_modules/sql.js/dist/sql-wasm.wasm}"
     }
   },
   "rewrites": [
