@@ -1,3 +1,4 @@
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -24,7 +25,12 @@ function parseBoolean(raw, fallback) {
   return String(raw).trim().toLowerCase() === 'true';
 }
 
-const rawDbPath = process.env.DB_PATH || './data/hydrosense.db';
+const isVercel = Boolean(process.env.VERCEL);
+
+const defaultDbPath = isVercel
+  ? path.join(os.tmpdir(), 'hydrosense.db')
+  : './data/hydrosense.db';
+const rawDbPath = process.env.DB_PATH || defaultDbPath;
 const resolvedDbPath = path.isAbsolute(rawDbPath)
   ? rawDbPath
   : path.resolve(SERVER_ROOT, rawDbPath);
@@ -35,6 +41,7 @@ const rawApiKey =
     : 'hydrosense-dev-key';
 
 export const env = Object.freeze({
+  isVercel,
   port: parsePositiveNumber(process.env.PORT, 5000),
   dbPath: resolvedDbPath,
   nodeOfflineTimeoutSec: parsePositiveNumber(process.env.NODE_OFFLINE_TIMEOUT_SEC, 30),
@@ -44,7 +51,7 @@ export const env = Object.freeze({
   node1PollUrl: (process.env.NODE_1_POLL_URL || 'http://10.99.13.132/data').trim(),
   node2PollUrl: (process.env.NODE_2_POLL_URL || 'http://10.99.13.12/data').trim(),
   hardwarePollIntervalMs: parsePositiveNumber(process.env.HARDWARE_POLL_INTERVAL_MS, 3000),
-  enableHardwarePoller: parseBoolean(process.env.ENABLE_HARDWARE_POLLER, true),
+  enableHardwarePoller: parseBoolean(process.env.ENABLE_HARDWARE_POLLER, !isVercel),
   serverRoot: SERVER_ROOT,
   clientDir: CLIENT_DIR,
 });

@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "outputDirectory": "client",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{server/src/db/schema.sql,node_modules/sql.js/dist/sql-wasm.wasm}"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index.js"
+    }
+  ]
+}
