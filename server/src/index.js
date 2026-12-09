@@ -1,3 +1,4 @@
+import express from 'express';
 import http from 'node:http';
 import { env } from './config/env.js';
 import { initDatabase, closeDatabase } from './db/connection.js';
@@ -47,9 +48,41 @@ async function bootstrap() {
   process.on('SIGTERM', shutdown);
 }
 
+let serverlessReadyPromise = null;
+
+function ensureServerlessInitialized() {
+  if (!serverlessReadyPromise) {
+    serverlessReadyPromise = (async () => {
+      const db = await initDatabase();
+      await seedDatabase(db);
+    })().catch((err) => {
+      serverlessReadyPromise = null;
+      throw err;
+    });
+  }
+  return serverlessReadyPromise;
+}
+
+const serverlessApp = express();
+
+serverlessApp.use(async (_req, res, next) => {
+  try {
+    await ensureServerlessInitialized();
+    next();
+  } catch (error) {
+    res.status(500).json({
+      error: error && error.message ? error.message : 'Server initialization failed',
+    });
+  }
+});
+
+serverlessApp.use(createApp());
+
 if (!env.isVercel) {
   bootstrap().catch((error) => {
     console.error(error);
     process.exit(1);
   });
 }
+
+export default serverlessApp;

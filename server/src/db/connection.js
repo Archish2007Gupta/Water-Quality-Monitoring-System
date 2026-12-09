@@ -139,8 +139,10 @@ async function openSqlJsAdapter(dbPath) {
 }
 
 async function openNativeSqlite(dbPath) {
-  const sqlite3Mod = await import('sqlite3');
-  const sqliteMod = await import('sqlite');
+  const nativeDriverName = 'sqlite3';
+  const wrapperPkgName = 'sqlite';
+  const sqlite3Mod = await import(nativeDriverName);
+  const sqliteMod = await import(wrapperPkgName);
   const sqlite3 = sqlite3Mod.default || sqlite3Mod;
   const open = sqliteMod.open;
 
