@@ -14,8 +14,19 @@ export class RealtimeClient {
     this.socket = null;
     this.shouldReconnect = true;
     this.attempt = 0;
+    this.everConnected = false;
     this.reconnectTimer = null;
+    this.fallbackTimer = null;
     this.state = 'disconnected';
+  }
+
+  startHttpFallback() {
+    if (this.fallbackTimer) return;
+    this.shouldReconnect = false;
+    this.setState('polling');
+    this.fallbackTimer = window.setInterval(() => {
+      window.dispatchEvent(new CustomEvent(WS_EVENTS.TELEMETRY_UPDATE, { detail: { fallback: true } }));
+    }, 5000);
   }
 
   setState(nextState) {
@@ -48,6 +59,11 @@ export class RealtimeClient {
 
     this.socket.addEventListener('open', () => {
       this.attempt = 0;
+      this.everConnected = true;
+      if (this.fallbackTimer) {
+        window.clearInterval(this.fallbackTimer);
+        this.fallbackTimer = null;
+      }
       this.setState('connected');
     });
 
@@ -88,6 +104,10 @@ export class RealtimeClient {
   scheduleReconnect() {
     if (this.reconnectTimer) return;
     this.attempt += 1;
+    if (!this.everConnected && this.attempt >= 2) {
+      this.startHttpFallback();
+      return;
+    }
     this.setState('reconnecting');
     const delay = Math.min(
       CONFIG.RECONNECT_BASE_MS * Math.pow(1.5, this.attempt - 1),
@@ -104,6 +124,10 @@ export class RealtimeClient {
     if (this.reconnectTimer) {
       window.clearTimeout(this.reconnectTimer);
       this.reconnectTimer = null;
+    }
+    if (this.fallbackTimer) {
+      window.clearInterval(this.fallbackTimer);
+      this.fallbackTimer = null;
     }
     if (this.socket) {
       this.socket.close();
@@ -174,6 +198,10 @@ export function bindLiveBadge(badgeSelector = '[data-component-id="badge-numeric
       badge.className =
         'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container border border-light-outline-variant dark:border-dark-outline-variant';
       label.textContent = 'Live Stream';
+    } else if (state === 'polling') {
+      badge.className =
+        'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container border border-light-outline-variant dark:border-dark-outline-variant';
+      label.textContent = 'HTTP Sync';
     } else if (state === 'reconnecting') {
       badge.className =
         'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container border border-light-outline-variant dark:border-dark-outline-variant';
